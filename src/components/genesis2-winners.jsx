@@ -271,7 +271,15 @@ const FitText = ({ text, size_by = text, className = "" }) => {
 
 const LABEL_PILL = "whitespace-nowrap rounded-full bg-black/60 px-3 py-1 sm:py-1.5 ring-1 ring-white/15 backdrop-blur-sm";
 
-const WinnerPoster = ({ winner, track_name, number, longest_team }) => {
+// Also used by the Genesis 1.0 winners pages, which pass their own event label and frame colour
+export const WinnerPoster = ({
+  winner,
+  track_name,
+  number,
+  longest_team,
+  event_label = "Genesis 2.0",
+  frame_class = "border-orange-500/30",
+}) => {
   const ref = useRef(null);
   const reduce_motion = useReducedMotion();
   // While the photo slides into view, the team name glides subtly into position
@@ -282,7 +290,7 @@ const WinnerPoster = ({ winner, track_name, number, longest_team }) => {
   return (
     <section ref={ref} className="sticky top-0 flex h-svh w-full items-center justify-center px-3 sm:px-8 pt-20 lg:pt-[8.5rem] pb-5 sm:pb-6">
       {/* The photo sits in a rounded frame; the next frame slides up over this one like a stack of prints */}
-      <div className="relative h-full w-full max-w-6xl overflow-hidden rounded-2xl border border-orange-500/30 bg-neutral-950 shadow-2xl shadow-black/70">
+      <div className={`relative h-full w-full max-w-6xl overflow-hidden rounded-2xl border ${frame_class} bg-neutral-950 shadow-2xl shadow-black/70`}>
         
         {/* LAPTOP / DESKTOP VIEW (sm and up): Unchanged full-bleed object-cover photo */}
         <div className="hidden sm:block absolute inset-0">
@@ -292,6 +300,8 @@ const WinnerPoster = ({ winner, track_name, number, longest_team }) => {
             fill
             sizes="(max-width: 1152px) 100vw, 1152px"
             className="object-cover"
+            // Optional per-photo crop point, so faces stay in view when a wide frame crops the photo
+            style={{ objectPosition: winner.focus ?? "center" }}
             priority={number.startsWith("01")}
           />
           {/* Soft shade at top and bottom so text stays readable on bright photos */}
@@ -320,7 +330,7 @@ const WinnerPoster = ({ winner, track_name, number, longest_team }) => {
             </span>
             <div className="flex items-center gap-2 shrink-0">
               <span className={`${LABEL_PILL} hidden sm:inline-flex text-neutral-300`}>
-                Genesis 2.0 · {track_name}
+                {event_label} · {track_name}
               </span>
               <span className={`${LABEL_PILL} font-mono text-neutral-200`}>
                 {number}

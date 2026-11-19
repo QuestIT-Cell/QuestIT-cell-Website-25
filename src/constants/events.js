@@ -198,7 +198,7 @@ const events = [
         id: 1,
         name: "Mr. Siddharth Rawlani",
         designation: "Automation Engineer at Trading Technologies",
-        image: "/images/speaker_photos/TestDrive/siddharth_rawlani.webp",
+        image: "/images/speaker_photos/TestDrive/siddharth_rawlani.png",
       },
     ],
     image: "/images/workshop_thumbnails/Test Drive.webp",

@@ -346,6 +346,7 @@ const StyledEventCard = ({ event, onClick, isCompact = false }) => {
   
   // Generate ID from title
   const eventId = event.title.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+  const isLongTitle = event.title.length > 22;
   
   return (
     <div
@@ -354,7 +355,7 @@ const StyledEventCard = ({ event, onClick, isCompact = false }) => {
       style={{
         filter: `drop-shadow(0 0 14px ${colors.glowColor}) drop-shadow(0 0 28px ${colors.glowColorSecondary})`,
       }}
-      className="relative flex flex-col cursor-pointer scroll-mt-28 transition-all duration-300 group hover:scale-[1.02] active:scale-[0.99]"
+      className="relative flex flex-col cursor-pointer scroll-mt-28 transition-all duration-300 group hover:scale-[1.02] active:scale-[0.99] h-full"
     >
       {/* Additional IDs for backward compatibility */}
       {isGenesis1(event.title) && (
@@ -431,8 +432,15 @@ const StyledEventCard = ({ event, onClick, isCompact = false }) => {
           {/* Card Typography Footer */}
           <div className="px-4 pt-2.5 pb-4 sm:pb-5 flex flex-col items-center justify-center gap-1 z-10 bg-[#050505]">
             <h3 
-              className={`font-medium text-white text-center text-lg sm:text-xl tracking-wide group-hover:${colors.textHover} transition-colors`}
+              className={cn(
+                "font-medium text-white text-center transition-colors h-7 flex items-center justify-center max-w-full",
+                `group-hover:${colors.textHover}`,
+                isLongTitle 
+                  ? "text-xs sm:text-sm md:text-sm lg:text-[13px] xl:text-[15px] 2xl:text-base whitespace-nowrap tracking-normal sm:tracking-tight px-1" 
+                  : "text-lg sm:text-xl tracking-wide"
+              )}
               style={{ textShadow: `0 0 8px ${colors.textShadow}` }}
+              title={event.title}
             >
               {event.title}
             </h3>
@@ -594,7 +602,7 @@ const EventModal = ({
                         {isGenesis2(active.title)
                           ? "Genesis 2.0 Website"
                           : isGenesis1(active.title)
-                          ? "Genesis Website"
+                          ? "Genesis 1.0 Website"
                           : "Event Website"}
                       </span>
                     </Link>
@@ -636,12 +644,12 @@ const EventModal = ({
                   </div>
                 )}
 
-                {isGenesis1(active.title) && active.website && (
+                {isGenesis1(active.title) && (
                   <div className="pt-2 pb-2">
-                    <Link href={active.website} target="_blank" rel="noopener noreferrer">
+                    <Link href="/genesis-1-winners" className="w-full block">
                       <Button className="w-full bg-gradient-to-r from-cyan-500 to-teal-600 hover:from-cyan-600 hover:to-teal-700 text-white font-semibold py-2.5 text-xs sm:text-sm rounded-lg transition-all duration-300 flex items-center justify-center gap-2 shadow-lg">
-                        <ExternalLink size={16} />
-                        Explore Genesis 1.0
+                        <Trophy size={16} />
+                        Genesis 1.0 Winners 🏆
                       </Button>
                     </Link>
                   </div>
